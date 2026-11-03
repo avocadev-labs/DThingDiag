@@ -1,14 +1,21 @@
 # D-Thing MIDI diagnostic
 
-`./dthing_diag --list` lists CoreMIDI destinations. `./dthing_diag "<destination>" [ch] [bpm]` runs the test.
-Build with `swiftc -O dthing_diag.swift -o dthing_diag`.
+Sends a short, audible test sequence (Start/Stop/Continue, CC16/17/18) from the Mac to a
+Serendipity D-Thing through one CoreMIDI destination, and listens on all sources for any echo.
 
-The D-Thing (Serendipity Synths, DFAM sequencer) has a **5-pin DIN MIDI input only**: no USB, no MIDI out.
-The tool can prove the Mac sent the messages; only your ears or the D-Thing screen can prove it received them.
+Status: working; confirmed on hardware 2026-11-02 via a DOREMiDi interface. The D-Thing only has a
+5-pin DIN MIDI IN, so it never replies and results are checked by ear and on its screen.
 
-Before running, set the D-Thing **Clock switch to MIDI Clock** (Start/Stop/Continue and CC16-18 are ignored otherwise),
-check the MIDI/programming switch is on MIDI, and set channel (Control + button 1-7, 8 = omni).
+## Build and run
 
-Sequence: clock only → Start → Stop → Continue → CC16 length / CC17 pattern type / CC18 clock multiplier,
-8 positions each (0,16,…,112), restored to 0 → Stop.
-Source: https://thewessens.net/Serendipity/DFAMThing.html (firmware ≥ 1.3 for CCs).
+```sh
+swiftc -O dthing_diag.swift -o dthing_diag
+./dthing_diag --list                      # CoreMIDI destinations
+./dthing_diag "<destination>" [ch] [bpm]  # ch 1-16 (default 1), bpm default 120
+```
+
+## Requirements
+
+- macOS with the Swift toolchain (Command Line Tools is enough)
+- The D-Thing Clock switch set to MIDI Clock for transport and CC tests; MIDI channel set with
+  Control + button 1-7 (8 = omni)
