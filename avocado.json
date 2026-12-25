@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/avocadev-labs/AvocadoSync/main/docs/avocado.schema.json",
+  "id": "dthing-diag",
+  "name": "D-Thing Diag",
+  "type": "development",
+  "summary": "MIDI diagnostic command-line tool for the Serendipity Synths D-Thing.",
+  "repository": "avocadev-labs/DThingDiag",
+  "platforms": [
+    "macOS"
+  ],
+  "tags": [
+    "MIDI",
+    "HARDWARE COMPANION"
+  ],
+  "icon": "icon.png",
+  "components": []
+}
